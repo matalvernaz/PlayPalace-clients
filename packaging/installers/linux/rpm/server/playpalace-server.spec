@@ -1,4 +1,7 @@
 %{!?_unitdir: %define _unitdir /usr/lib/systemd/system}
+# The PyInstaller binary has no debug info to split out, and rpmbuild on Ubuntu 26.04
+# fails on the empty debuginfo package it would otherwise make.
+%global debug_package %{nil}
 
 Name:           playpalace-server
 Version:        0.0.0
